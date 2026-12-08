@@ -4,8 +4,12 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const DATA_DIR = path.resolve(__dirname, '..', 'data');
-export const UPLOADS_DIR = path.resolve(__dirname, '..', 'uploads');
+const DATA_DIR = process.env.VERCEL
+  ? path.join('/tmp', 'awal-portfolio-data')
+  : path.resolve(__dirname, '..', 'data');
+export const UPLOADS_DIR = process.env.VERCEL
+  ? path.join('/tmp', 'awal-portfolio-uploads')
+  : path.resolve(__dirname, '..', 'uploads');
 const MEDIA_INDEX_FILE = path.join(DATA_DIR, 'media-library.json');
 
 export interface MediaItem {

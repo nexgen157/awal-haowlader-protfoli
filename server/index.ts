@@ -90,13 +90,17 @@ if (serverConfig.nodeEnv === 'production' && fs.existsSync(clientDistDir)) {
 
 app.use(errorHandler);
 
-app.listen(serverConfig.port, () => {
-  console.info(
-    `[Portfolio Server] Listening on http://localhost:${serverConfig.port} (${serverConfig.nodeEnv})`
-  );
-  console.info(
-    `[Portfolio Server] Email notification delivery: ${
-      serverConfig.isEmailConfigured ? 'SMTP configured' : 'Not configured (validation-only mode)'
-    }`
-  );
-});
+if (!process.env.VERCEL) {
+  app.listen(serverConfig.port, () => {
+    console.info(
+      `[Portfolio Server] Listening on http://localhost:${serverConfig.port} (${serverConfig.nodeEnv})`
+    );
+    console.info(
+      `[Portfolio Server] Email notification delivery: ${
+        serverConfig.isEmailConfigured ? 'SMTP configured' : 'Not configured (validation-only mode)'
+      }`
+    );
+  });
+}
+
+export default app;
