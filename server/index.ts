@@ -46,6 +46,10 @@ app.use(
         callback(null, true);
         return;
       }
+      if (process.env.VERCEL && /^https:\/\/[a-zA-Z0-9-]+\.vercel\.app$/.test(origin)) {
+        callback(null, true);
+        return;
+      }
       callback(new Error('Origin not allowed by CORS policy'));
     },
     methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
