@@ -213,7 +213,7 @@ export function ImageEditorModal({
     setSaving(true);
     try {
       const canvas = canvasRef.current;
-      const dataUrl = canvas ? canvas.toDataURL('image/png') : sourceUrl;
+      const dataUrl = canvas ? canvas.toDataURL('image/webp', 0.86) : sourceUrl;
 
       const res = await fetch(`${API_BASE_URL}/api/admin/media/upload`, {
         method: 'POST',

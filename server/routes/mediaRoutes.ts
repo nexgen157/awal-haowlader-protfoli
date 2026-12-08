@@ -29,7 +29,13 @@ router.post('/upload', requireAdminAuth, async (req, res, next) => {
       width: typeof width === 'number' ? width : undefined,
       height: typeof height === 'number' ? height : undefined,
     });
-    res.status(201).json({ success: true, item });
+    res.status(201).json({
+      success: true,
+      item: {
+        ...item,
+        url: process.env.VERCEL ? dataUrl : item.url,
+      },
+    });
   } catch (error) {
     next(error instanceof HttpError ? error : new HttpError(400, (error as Error).message));
   }
