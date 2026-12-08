@@ -3,16 +3,19 @@ import { ArrowUpRight, Check, Layers } from 'lucide-react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { Reveal } from '@/components/Reveal';
 import { SectionHeader } from '@/components/SectionHeader';
-import { PERSONAL_INFO, TRAINING_PROGRAMS } from '@/data/portfolioData';
+import { usePortfolioContent } from '@/context/PortfolioContentContext';
 import type { TrainingCategory, TrainingProgram } from '@/types/portfolio';
 
 const FILTER_OPTIONS: { key: TrainingCategory; label: string }[] = [
-  { key: 'all', label: 'All Programs (8)' },
-  { key: 'professional', label: 'Career & Digital Skills (5)' },
-  { key: 'academic', label: 'Academic ICT (3)' },
+  { key: 'all', label: 'All Programs' },
+  { key: 'professional', label: 'Career & Digital Skills' },
+  { key: 'academic', label: 'Academic ICT' },
 ];
 
 export function TrainingSection() {
+  const {
+    content: { trainingPrograms: TRAINING_PROGRAMS, personalInfo: PERSONAL_INFO },
+  } = usePortfolioContent();
   const [category, setCategory] = useState<TrainingCategory>('all');
   const [selectedProgram, setSelectedProgram] = useState<TrainingProgram>(TRAINING_PROGRAMS[0]);
   const prefersReducedMotion = useReducedMotion();
@@ -91,7 +94,7 @@ export function TrainingSection() {
                     type="button"
                     onClick={() => handleCategoryChange(option.key)}
                     aria-pressed={isActive}
-                    className={`border px-4 py-2.5 text-xs font-medium uppercase tracking-[0.14em] transition-colors ${
+                    className={`border px-3 py-2 text-[11px] font-medium uppercase tracking-[0.12em] transition-colors sm:px-4 sm:py-2.5 sm:text-xs sm:tracking-[0.14em] ${
                       isActive
                         ? 'border-[#3987FF] bg-[#3987FF] text-white'
                         : 'border-[#AAB7C8]/25 bg-[#0B1D36]/70 text-[#AAB7C8] hover:border-[#3987FF]/60 hover:text-white'

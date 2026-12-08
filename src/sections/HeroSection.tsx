@@ -2,9 +2,12 @@ import { ArrowDown, ArrowRight, Compass, Globe, ShieldCheck } from 'lucide-react
 import { motion, useReducedMotion } from 'framer-motion';
 import { BrandLogo } from '@/components/BrandLogo';
 import { PortraitFrame } from '@/components/PortraitFrame';
-import { PERSONAL_INFO } from '@/data/portfolioData';
+import { usePortfolioContent } from '@/context/PortfolioContentContext';
 
 export function HeroSection() {
+  const {
+    content: { personalInfo: PERSONAL_INFO },
+  } = usePortfolioContent();
   const prefersReducedMotion = useReducedMotion();
 
   const scrollToSection = (sectionId: string) => {
@@ -21,7 +24,7 @@ export function HeroSection() {
     <section
       id="home"
       aria-label="Hero Introduction"
-      className="relative flex min-h-screen items-center overflow-hidden bg-[#071426] pt-24 pb-16 sm:pt-28 sm:pb-20 lg:pt-32 lg:pb-24"
+      className="relative flex min-h-screen items-center overflow-hidden bg-[#071426] pt-22 pb-12 sm:pt-28 sm:pb-20 lg:pt-32 lg:pb-24"
     >
       {/* Architectural Grid & Controlled Blue Atmospheric Lighting */}
       <div
@@ -147,7 +150,7 @@ export function HeroSection() {
             initial={prefersReducedMotion ? false : { opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
-            className="mx-auto w-full max-w-md lg:col-span-5 lg:max-w-none"
+            className="mx-auto w-full max-w-[310px] sm:max-w-md lg:col-span-5 lg:max-w-none"
           >
             <PortraitFrame
               imageSrc={PERSONAL_INFO.heroPortraitSrc}
@@ -158,6 +161,7 @@ export function HeroSection() {
               theme="dark"
               priority
               aspectClass="aspect-[3/4]"
+              styleKey="heroPortrait"
             />
           </motion.div>
         </div>

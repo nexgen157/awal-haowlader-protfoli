@@ -88,3 +88,54 @@ export interface ContactApiResponse {
   message: string;
   errors?: Record<string, string>;
 }
+
+export interface ResponsiveDimensions {
+  desktop: { width: number; height: number };
+  tablet: { width: number; height: number };
+  mobile: { width: number; height: number };
+}
+
+export interface LogoSettings {
+  headerLogoSrc: string;
+  footerLogoSrc: string;
+  previousLogoSrc: string | null;
+  headerVisible: boolean;
+  footerVisible: boolean;
+  headerSize: ResponsiveDimensions;
+  footerSize: ResponsiveDimensions;
+  alignment: 'left' | 'center' | 'right';
+  objectFit: 'contain' | 'cover';
+}
+
+export interface ImageVisualStyle {
+  objectFit: 'cover' | 'contain' | 'fill';
+  borderRadius: number;
+  zoom: number;
+  positionX: number;
+  positionY: number;
+}
+
+export interface VisualSettings {
+  logo: LogoSettings;
+  themeColors: {
+    midnight: string;
+    royal: string;
+    electric: string;
+    ice: string;
+  };
+  imageStyles: Record<string, ImageVisualStyle>;
+}
+
+export interface MediaLibraryItem {
+  id: string;
+  name: string;
+  filename: string;
+  url: string;
+  folder: string;
+  category: string;
+  mimeType: string;
+  sizeBytes: number;
+  width?: number;
+  height?: number;
+  createdAt: string;
+}

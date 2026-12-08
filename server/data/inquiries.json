@@ -1,0 +1,24 @@
+[
+  {
+    "id": "a48235b2-84fc-43ae-9540-98c1a0587ebb",
+    "referenceId": "INQ-MXEPXNZ5-W0S7",
+    "fullName": "sheikh srabon",
+    "email": "srabonahasan2004@gmail.com",
+    "subject": "digital marketing",
+    "message": "vai  amar taka lagbe 500 den amake",
+    "emailDelivered": false,
+    "status": "new",
+    "createdAt": "2026-12-08T13:11:54.786Z"
+  },
+  {
+    "id": "0e00533b-521f-4c90-9200-3857845b6b3f",
+    "referenceId": "INQ-MXEPN9JA-VUCN",
+    "fullName": "sheikh srabon",
+    "email": "srabonahasan2004@gmail.com",
+    "subject": "digital marketing",
+    "message": "korte cai koto khoroz hobe  AMAKE boilen",
+    "emailDelivered": false,
+    "status": "replied",
+    "createdAt": "2026-12-08T13:03:49.510Z"
+  }
+]

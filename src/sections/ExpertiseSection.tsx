@@ -11,7 +11,7 @@ import {
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { Reveal } from '@/components/Reveal';
 import { SectionHeader } from '@/components/SectionHeader';
-import { EXPERTISE_ITEMS } from '@/data/portfolioData';
+import { usePortfolioContent } from '@/context/PortfolioContentContext';
 import type { ExpertiseItem } from '@/types/portfolio';
 
 const ICON_MAP = {
@@ -23,7 +23,10 @@ const ICON_MAP = {
 } as const;
 
 export function ExpertiseSection() {
-  const [selectedId, setSelectedId] = useState<string>(EXPERTISE_ITEMS[0].id);
+  const {
+    content: { expertiseItems: EXPERTISE_ITEMS },
+  } = usePortfolioContent();
+  const [selectedId, setSelectedId] = useState<string>(EXPERTISE_ITEMS[0]?.id ?? '');
   const prefersReducedMotion = useReducedMotion();
 
   const activeItem: ExpertiseItem =

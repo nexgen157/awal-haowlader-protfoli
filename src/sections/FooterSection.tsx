@@ -1,10 +1,14 @@
 import { useReducedMotion } from 'framer-motion';
-import { useLocation, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { BrandLogo } from '@/components/BrandLogo';
-import { FOOTER_NAV_ITEMS, PERSONAL_INFO } from '@/data/portfolioData';
+import { usePortfolioContent } from '@/context/PortfolioContentContext';
+import { FOOTER_NAV_ITEMS } from '@/data/portfolioData';
 import type { NavSectionId } from '@/types/portfolio';
 
 export function FooterSection() {
+  const {
+    content: { personalInfo: PERSONAL_INFO },
+  } = usePortfolioContent();
   const prefersReducedMotion = useReducedMotion();
   const location = useLocation();
   const navigate = useNavigate();
@@ -29,7 +33,7 @@ export function FooterSection() {
         <div className="flex flex-col justify-between gap-10 border-b border-[#AAB7C8]/12 pb-10 lg:flex-row lg:items-end">
           <div>
             <div className="flex items-center gap-3.5">
-              <BrandLogo size="md" />
+              <BrandLogo size="md" variant="footer" />
               <div>
                 <p className="text-lg font-semibold tracking-tight text-white">
                   {PERSONAL_INFO.fullName}
@@ -85,6 +89,9 @@ export function FooterSection() {
             <a href={PERSONAL_INFO.phoneHref} className="transition-colors hover:text-white">
               {PERSONAL_INFO.phoneDisplay}
             </a>
+            <Link to="/admin" className="text-[#3987FF] transition-colors hover:text-white">
+              Admin
+            </Link>
           </div>
         </div>
       </div>

@@ -1,0 +1,52 @@
+[
+  {
+    "id": "aaf27e1b-331b-40c2-9e97-13fd8edf9224",
+    "name": "WhatsApp Image 2026-12-07 at 3.50.41 PM (1).jpeg",
+    "filename": "WhatsApp-Image-2026-12-07-at-3-50-41-PM--1--e83be183.png",
+    "url": "/uploads/WhatsApp-Image-2026-12-07-at-3-50-41-PM--1--e83be183.png",
+    "folder": "portraits",
+    "category": "portraits",
+    "mimeType": "image/png",
+    "sizeBytes": 2352761,
+    "width": 1200,
+    "height": 1600,
+    "createdAt": "2026-12-08T13:02:21.650Z"
+  },
+  {
+    "id": "3f0da09c-f3e9-4dff-bde0-6db985f9fd73",
+    "name": "WhatsApp Image 2026-12-07 at 3.50.41 PM.jpeg",
+    "filename": "WhatsApp-Image-2026-12-07-at-3-50-41-PM-d822af3f.png",
+    "url": "/uploads/WhatsApp-Image-2026-12-07-at-3-50-41-PM-d822af3f.png",
+    "folder": "portraits",
+    "category": "portraits",
+    "mimeType": "image/png",
+    "sizeBytes": 2117936,
+    "width": 1200,
+    "height": 1600,
+    "createdAt": "2026-12-08T13:02:12.141Z"
+  },
+  {
+    "id": "4862322d-f82f-4b1c-bce9-0be6ad587e00",
+    "name": "WhatsApp Image 2026-12-07 at 3.50.41 PM.jpeg",
+    "filename": "WhatsApp-Image-2026-12-07-at-3-50-41-PM-4fe22e7d.jpg",
+    "url": "/uploads/WhatsApp-Image-2026-12-07-at-3-50-41-PM-4fe22e7d.jpg",
+    "folder": "general",
+    "category": "general",
+    "mimeType": "image/jpeg",
+    "sizeBytes": 273323,
+    "createdAt": "2026-12-08T13:01:40.546Z"
+  },
+  {
+    "id": "9d5bd611-f13c-4d71-9b73-295c9c31de1f",
+    "name": "WhatsApp Image 2026-12-07 at 3.50.41 PM (1).jpeg",
+    "filename": "WhatsApp-Image-2026-12-07-at-3-50-41-PM--1--cf4a8c78.png",
+    "url": "/uploads/WhatsApp-Image-2026-12-07-at-3-50-41-PM--1--cf4a8c78.png",
+    "folder": "portraits",
+    "category": "portraits",
+    "mimeType": "image/png",
+    "sizeBytes": 891424,
+    "width": 768,
+    "height": 768,
+    "createdAt": "2026-12-08T13:01:21.521Z"
+  }
+]

@@ -2,9 +2,12 @@ import { BookOpen } from 'lucide-react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { Reveal } from '@/components/Reveal';
 import { SectionHeader } from '@/components/SectionHeader';
-import { EDUCATION_ITEMS } from '@/data/portfolioData';
+import { usePortfolioContent } from '@/context/PortfolioContentContext';
 
 export function EducationSection() {
+  const {
+    content: { educationItems: EDUCATION_ITEMS },
+  } = usePortfolioContent();
   const prefersReducedMotion = useReducedMotion();
 
   return (

@@ -2,13 +2,17 @@ import { Building, Camera, ExternalLink, Globe, Mail, MapPin, Phone } from 'luci
 import { BrandLogo } from '@/components/BrandLogo';
 import { Reveal } from '@/components/Reveal';
 import { SectionHeader } from '@/components/SectionHeader';
-import {
-  INSTITUTION_SHOWCASE_SLOTS,
-  PERSONAL_INFO,
-  TRAINING_PROGRAMS,
-} from '@/data/portfolioData';
+import { DEFAULT_IMAGE_STYLE, usePortfolioContent } from '@/context/PortfolioContentContext';
 
 export function InstitutionSection() {
+  const {
+    content: {
+      institutionSlots: INSTITUTION_SHOWCASE_SLOTS,
+      personalInfo: PERSONAL_INFO,
+      trainingPrograms: TRAINING_PROGRAMS,
+      visualSettings,
+    },
+  } = usePortfolioContent();
   return (
     <section
       id="institution"
@@ -155,6 +159,12 @@ export function InstitutionSection() {
               <Reveal key={slot.id} delay={idx * 0.08} className="h-full">
                 <figure className="flex h-full flex-col justify-between border border-[#071426]/12 bg-white p-4">
                   <div
+                    style={{
+                      borderRadius: `${
+                        (visualSettings.imageStyles[`institution-${idx}`] ?? DEFAULT_IMAGE_STYLE)
+                          .borderRadius
+                      }px`,
+                    }}
                     className={`relative overflow-hidden border border-[#071426]/10 bg-[#071426] ${slot.aspect}`}
                   >
                     {slot.imageSrc ? (
@@ -163,7 +173,23 @@ export function InstitutionSection() {
                         alt={slot.imageAlt}
                         loading="lazy"
                         decoding="async"
-                        className="h-full w-full object-cover transition-transform duration-500 hover:scale-[1.03]"
+                        style={{
+                          objectFit: (
+                            visualSettings.imageStyles[`institution-${idx}`] ?? DEFAULT_IMAGE_STYLE
+                          ).objectFit,
+                          objectPosition: `${
+                            (
+                              visualSettings.imageStyles[`institution-${idx}`] ??
+                              DEFAULT_IMAGE_STYLE
+                            ).positionX
+                          }% ${
+                            (
+                              visualSettings.imageStyles[`institution-${idx}`] ??
+                              DEFAULT_IMAGE_STYLE
+                            ).positionY
+                          }%`,
+                        }}
+                        className="h-full w-full transition-transform duration-500 hover:scale-[1.03]"
                       />
                     ) : (
                       <div

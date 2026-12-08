@@ -1,4 +1,5 @@
 import { Camera } from 'lucide-react';
+import { DEFAULT_IMAGE_STYLE, usePortfolioContent } from '@/context/PortfolioContentContext';
 
 interface PortraitFrameProps {
   imageSrc: string | null;
@@ -9,6 +10,7 @@ interface PortraitFrameProps {
   theme?: 'dark' | 'light';
   priority?: boolean;
   aspectClass?: string;
+  styleKey?: string;
 }
 
 export function PortraitFrame({
@@ -20,8 +22,13 @@ export function PortraitFrame({
   theme = 'dark',
   priority = false,
   aspectClass = 'aspect-[3/4]',
+  styleKey,
 }: PortraitFrameProps) {
   const isDark = theme === 'dark';
+  const {
+    content: { visualSettings },
+  } = usePortfolioContent();
+  const imgStyle = (styleKey && visualSettings.imageStyles[styleKey]) || DEFAULT_IMAGE_STYLE;
 
   return (
     <div className="relative">
@@ -34,6 +41,7 @@ export function PortraitFrame({
       />
 
       <div
+        style={{ borderRadius: `${imgStyle.borderRadius}px` }}
         className={`group relative overflow-hidden border ${aspectClass} ${
           isDark
             ? 'border-[#AAB7C8]/25 bg-[#0B1D36]'
@@ -47,7 +55,12 @@ export function PortraitFrame({
               alt={alt}
               loading={priority ? 'eager' : 'lazy'}
               decoding={priority ? 'sync' : 'async'}
-              className="h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.02]"
+              style={{
+                objectFit: imgStyle.objectFit,
+                objectPosition: `${imgStyle.positionX}% ${imgStyle.positionY}%`,
+                transform: imgStyle.zoom !== 1 ? `scale(${imgStyle.zoom})` : undefined,
+              }}
+              className="h-full w-full transition-transform duration-700 group-hover:scale-[1.02]"
             />
 
             {/* Subtle editorial frame vignette & corner markers */}

@@ -14,7 +14,7 @@ import {
 import { BrandLogo } from '@/components/BrandLogo';
 import { Reveal } from '@/components/Reveal';
 import { SectionHeader } from '@/components/SectionHeader';
-import { PERSONAL_INFO } from '@/data/portfolioData';
+import { usePortfolioContent } from '@/context/PortfolioContentContext';
 import type { ContactFormErrors, ContactFormValues } from '@/types/portfolio';
 import {
   type ContactServiceStatus,
@@ -43,6 +43,9 @@ type SubmitState =
   | { status: 'error'; message: string };
 
 export function ContactSection() {
+  const {
+    content: { personalInfo: PERSONAL_INFO },
+  } = usePortfolioContent();
   const [values, setValues] = useState<ContactFormValues>(INITIAL_VALUES);
   const [errors, setErrors] = useState<ContactFormErrors>({});
   const [submitState, setSubmitState] = useState<SubmitState>({ status: 'idle' });

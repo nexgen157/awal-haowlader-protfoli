@@ -6,6 +6,8 @@ export interface ServerConfig {
   port: number;
   nodeEnv: string;
   clientOrigins: string[];
+  adminPassword: string;
+  adminTokenSecret: string;
   smtp: {
     host: string;
     port: number;
@@ -32,6 +34,8 @@ export const serverConfig: ServerConfig = {
   port: Number.parseInt(process.env.PORT ?? '5000', 10) || 5000,
   nodeEnv: process.env.NODE_ENV ?? 'development',
   clientOrigins,
+  adminPassword: (process.env.ADMIN_PASSWORD ?? 'awawnex@2024').trim(),
+  adminTokenSecret: (process.env.ADMIN_TOKEN_SECRET ?? 'nexgen-portfolio-secret-key').trim(),
   smtp: {
     host: smtpHost,
     port: Number.parseInt(process.env.SMTP_PORT ?? '587', 10) || 587,

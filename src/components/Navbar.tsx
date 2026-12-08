@@ -69,6 +69,7 @@ export function Navbar() {
         >
           <BrandLogo
             size="sm"
+            variant="header"
             priority
             className="transition-transform duration-300 group-hover:scale-[1.03]"
           />

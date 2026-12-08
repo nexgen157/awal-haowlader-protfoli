@@ -3,11 +3,14 @@ import { BrandLogo } from '@/components/BrandLogo';
 import { PortraitFrame } from '@/components/PortraitFrame';
 import { Reveal } from '@/components/Reveal';
 import { SectionHeader } from '@/components/SectionHeader';
-import { ABOUT_CONTENT, PERSONAL_INFO } from '@/data/portfolioData';
+import { usePortfolioContent } from '@/context/PortfolioContentContext';
 
 const HIGHLIGHT_ICONS = [Terminal, Layers, Sparkles] as const;
 
 export function AboutSection() {
+  const {
+    content: { aboutContent: ABOUT_CONTENT, personalInfo: PERSONAL_INFO },
+  } = usePortfolioContent();
   return (
     <section
       id="about"
@@ -32,6 +35,7 @@ export function AboutSection() {
                 captionSubtitle={PERSONAL_INFO.institutionName}
                 theme="light"
                 aspectClass="aspect-[3/4]"
+                styleKey="aboutPortrait"
               />
 
               <div className="mt-8 border border-[#071426]/10 bg-[#EAF3FF]/65 p-6">

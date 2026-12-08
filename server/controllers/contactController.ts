@@ -1,7 +1,9 @@
+import crypto from 'node:crypto';
 import type { NextFunction, Request, Response } from 'express';
 import { serverConfig } from '../config/env.js';
 import { HttpError } from '../middleware/errorHandler.js';
 import { dispatchContactNotification } from '../utils/mailer.js';
+import { appendInquiry } from '../utils/store.js';
 import { validateContactInput } from '../utils/validation.js';
 
 export function getContactStatus(_req: Request, res: Response): void {
@@ -33,16 +35,28 @@ export async function submitContactForm(
 
     const delivery = await dispatchContactNotification(validation.data);
 
+    await appendInquiry({
+      id: crypto.randomUUID(),
+      referenceId: delivery.referenceId,
+      fullName: validation.data.fullName,
+      email: validation.data.email,
+      subject: validation.data.subject,
+      message: validation.data.message,
+      emailDelivered: delivery.delivered,
+      status: 'new',
+      createdAt: new Date().toISOString(),
+    });
+
     res.status(delivery.delivered ? 201 : 202).json({
       success: true,
       delivered: delivery.delivered,
       mode: delivery.mode,
       referenceId: delivery.referenceId,
       message: delivery.delivered
-        ? 'Thank you. Your message has been sent successfully.'
-        : 'Your inquiry passed server validation and was logged (Ref: ' +
+        ? 'Thank you. Your message has been sent and saved.'
+        : 'Your inquiry was saved to the Admin Panel (Ref: ' +
           delivery.referenceId +
-          '). Email notifications are not configured on this server yet — please use direct phone or email if urgent.',
+          '). Email notifications await SMTP credentials in .env.',
     });
   } catch (error) {
     next(error);

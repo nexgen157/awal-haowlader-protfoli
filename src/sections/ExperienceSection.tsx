@@ -2,9 +2,12 @@ import { Building2, CheckCircle2, MapPin } from 'lucide-react';
 import { BrandLogo } from '@/components/BrandLogo';
 import { Reveal } from '@/components/Reveal';
 import { SectionHeader } from '@/components/SectionHeader';
-import { EXPERIENCE_ITEMS, PERSONAL_INFO } from '@/data/portfolioData';
+import { usePortfolioContent } from '@/context/PortfolioContentContext';
 
 export function ExperienceSection() {
+  const {
+    content: { experienceItems: EXPERIENCE_ITEMS, personalInfo: PERSONAL_INFO },
+  } = usePortfolioContent();
   const currentRole = EXPERIENCE_ITEMS[0];
 
   return (
